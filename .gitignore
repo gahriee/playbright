@@ -1,0 +1,23 @@
+--- Dependencies (Frontend & Backend) ---
+
+node_modules/
+npm-debug.log
+
+--- Environment Variables & Secrets ---
+
+.env
+backend/.env
+frontend/.env
+.DS_Store
+
+--- Firebase & Google Credentials ---
+
+serviceAccountKey.json
+backend/config/serviceAccountKey.json
+*.json
+
+--- Build Outputs ---
+
+dist/
+build/
+coverage/

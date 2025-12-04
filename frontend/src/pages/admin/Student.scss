@@ -1,0 +1,408 @@
+@import '../../styles/theme.scss';
+
+.admin-students-page {
+  font-family: 'Inter', 'Noto Sans', sans-serif;
+  color: var(--app-text-main);
+
+  // --- HEADER SECTION ---
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+    h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--app-text-main);
+      margin: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 12px;
+
+      button {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        transition: all 0.2s;
+        font-size: 0.9rem;
+
+        &.btn-export {
+          background-color: var(--app-bg);
+          border: 1px solid var(--app-border);
+          color: var(--app-text-muted);
+
+          &:hover {
+            background-color: rgba($brand-blue-ink, 0.05);
+            color: var(--app-text-main);
+          }
+        }
+
+        &.btn-add {
+          background-color: $brand-purple;
+          color: white;
+          box-shadow: 0 4px 12px rgba($brand-purple, 0.3);
+
+          &:hover {
+            background-color: darken($brand-purple, 5%);
+            transform: translateY(-1px);
+          }
+        }
+      }
+    }
+  }
+
+  // --- CONTENT CARD ---
+  .table-card {
+    background-color: var(--app-surface);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    padding: 1.5rem;
+    border: 1px solid var(--app-border);
+
+    // Search Bar
+    .toolbar-wrapper {
+      .search-wrapper {
+        position: relative;
+        svg {
+          position: absolute;
+          left: 12px;
+          top: 50%;
+          transform: translateY(-50%);
+          color: var(--app-text-muted);
+          font-size: 1.2rem;
+        }
+
+        input {
+          width: 100%;
+          padding: 12px 12px 12px 40px;
+          border: 1px solid var(--app-border);
+          border-radius: 8px;
+          background-color: var(--app-bg);
+          color: var(--app-text-main);
+          font-size: 0.95rem;
+          transition: border-color 0.2s;
+
+          &:focus {
+            outline: none;
+            border-color: $brand-purple;
+          }
+        }
+      }
+    }
+
+    // Table Styling
+    .table-responsive {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 900px;
+
+      thead th {
+        text-align: left;
+        padding: 1rem;
+        border-bottom: 2px solid var(--app-border);
+        color: var(--app-text-muted);
+        font-weight: 700;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      tbody {
+        tr {
+          border-bottom: 1px solid var(--app-border);
+          transition: background-color 0.2s;
+
+          // Main Row Styles
+          &.student-row {
+            cursor: pointer; // Make entire row clickable
+
+            &:hover {
+              background-color: rgba($brand-purple, 0.03);
+            }
+          }
+          
+          // Row Expanded State
+          &.row-expanded-parent {
+            border-bottom: none;
+            background-color: rgba($brand-purple, 0.02);
+            
+            // Ensure hover state matches expanded background to avoid flicker
+            &:hover {
+              background-color: rgba($brand-purple, 0.02);
+            }
+          }
+
+          td {
+            padding: 1rem;
+            vertical-align: middle;
+            font-size: 0.95rem;
+
+            // Chevron Cell
+            &.chevron-cell {
+              padding-right: 0;
+              width: 40px;
+            }
+
+            .btn-expand {
+              background: none;
+              border: none;
+              // pointer-events: none; // Optional: Let the row handle the click
+              color: var(--app-text-muted);
+              font-size: 1.2rem;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              transition: transform 0.3s ease, color 0.2s;
+              padding: 4px;
+              border-radius: 50%;
+
+              &.open {
+                transform: rotate(180deg);
+                color: $brand-purple;
+              }
+            }
+            
+            // ID Badge
+            .id-badge {
+              font-family: monospace;
+              background-color: rgba($brand-blue-ink, 0.05);
+              padding: 4px 8px;
+              border-radius: 4px;
+              font-size: 0.85rem;
+              color: $brand-blue-ink;
+              font-weight: 600;
+            }
+
+            // User Info Cell
+            .user-info-cell {
+              display: flex;
+              align-items: center;
+              gap: 12px;
+
+              .avatar-circle {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                object-fit: cover;
+                background-color: $brand-yellow;
+                color: $brand-blue-ink;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: bold;
+                font-size: 1rem;
+                flex-shrink: 0;
+                border: 2px solid white;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+              }
+
+              .name-text {
+                font-weight: 600;
+                color: var(--app-text-main);
+                display: block;
+              }
+              .email-text {
+                font-size: 0.8rem;
+                color: var(--app-text-muted);
+                display: block;
+              }
+            }
+
+            // Status Badges
+            .status-badge {
+              display: inline-flex;
+              align-items: center;
+              gap: 6px;
+              padding: 4px 10px;
+              border-radius: 20px;
+              font-size: 0.85rem;
+              font-weight: 600;
+
+              &.active {
+                background-color: rgba($success, 0.1);
+                color: $success;
+                .dot { background-color: $success; }
+              }
+
+              &.deactivated {
+                background-color: rgba($error, 0.1);
+                color: $error;
+                .dot { background-color: $error; }
+              }
+
+              .dot {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+              }
+            }
+
+            // Action Buttons
+            .actions-cell {
+              display: flex;
+              gap: 8px;
+              // Ensure buttons stay clickable above the row click
+              position: relative; 
+              z-index: 2;
+
+              button {
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                border: none;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: all 0.2s;
+
+                &.btn-edit {
+                  background-color: rgba($brand-blue-ink, 0.1);
+                  color: $brand-blue-ink;
+                  &:hover { background-color: $brand-blue-ink; color: white; }
+                }
+
+                &.btn-delete {
+                  background-color: rgba($error, 0.1);
+                  color: $error;
+                  &:hover { background-color: $error; color: white; }
+                }
+              }
+            }
+          }
+        }
+
+        // --- EXPANDED ROW TRANSITION ---
+        .expanded-row-container {
+          // No border or background here to let the animation handle visibility
+          background-color: rgba($brand-purple, 0.02);
+          
+          .expanded-row-wrapper {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.3s ease-out;
+            
+            &.open {
+              grid-template-rows: 1fr;
+            }
+
+            .expanded-row-inner {
+              overflow: hidden; // Required for the grid transition to work
+            }
+          }
+
+          .expanded-content {
+            background-color: var(--app-bg);
+            border: 1px solid var(--app-border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            // Indent content: Left padding of main table + avatar spacing
+            margin: 0 1.5rem 1.5rem 3.5rem; 
+            
+            .details-title {
+              margin: 0 0 1rem 0;
+              font-size: 0.9rem;
+              text-transform: uppercase;
+              letter-spacing: 0.5px;
+              color: var(--app-text-muted);
+              font-weight: 700;
+              border-bottom: 1px solid var(--app-border);
+              padding-bottom: 0.5rem;
+            }
+
+            .details-grid {
+              display: grid;
+              grid-template-columns: repeat(2, 1fr);
+              gap: 1.5rem;
+
+              @media (min-width: 1200px) {
+                grid-template-columns: repeat(4, 1fr);
+              }
+
+              .detail-item {
+                display: flex;
+                align-items: flex-start;
+                gap: 12px;
+
+                &.full-width {
+                  grid-column: 1 / -1;
+                }
+
+                .icon {
+                  margin-top: 2px;
+                  color: $brand-purple;
+                  font-size: 1.1rem;
+                }
+
+                .info {
+                  label {
+                    display: block;
+                    font-size: 0.8rem;
+                    color: var(--app-text-muted);
+                    margin-bottom: 2px;
+                  }
+                  p {
+                    margin: 0;
+                    font-weight: 500;
+                    color: var(--app-text-main);
+                    font-size: 0.95rem;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    // Pagination
+    .pagination-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--app-border);
+      color: var(--app-text-muted);
+      font-size: 0.9rem;
+
+      .pagination-controls {
+        display: flex;
+        gap: 5px;
+
+        button {
+          padding: 6px 12px;
+          border: 1px solid var(--app-border);
+          background: var(--app-surface);
+          border-radius: 6px;
+          color: var(--app-text-main);
+          cursor: pointer;
+
+          &.active {
+            background-color: $brand-purple;
+            color: white;
+            border-color: $brand-purple;
+          }
+
+          &:hover:not(.active) {
+            background-color: var(--app-bg);
+          }
+        }
+      }
+    }
+  }
+}

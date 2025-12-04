@@ -1,0 +1,301 @@
+@import '../styles/theme.scss';
+
+// --- SHARED MODAL STYLES ---
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba($brand-blue-ink, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  opacity: 0;
+  animation: fadeIn 0.2s forwards;
+
+  &.cropper-backdrop {
+    z-index: 1100; // Higher than main modal
+  }
+}
+
+.modal-content {
+  background-color: var(--app-surface);
+  color: var(--app-text-main);
+  width: 90%;
+  max-width: 500px;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  animation: scaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+  &.large-modal {
+    max-width: 750px; // Slightly wider to accommodate the split view
+  }
+
+  &.cropper-content {
+    max-width: 500px;
+    height: auto;
+  }
+
+  // --- HEADER ---
+  .modal-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--app-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--app-text-muted);
+      cursor: pointer;
+      font-size: 1.2rem;
+      padding: 4px;
+      border-radius: 50%;
+      &:hover { background-color: var(--app-bg); color: $error; }
+    }
+  }
+
+  // --- BODY (SCROLLABLE) ---
+  .modal-body-scrollable {
+    padding: 1.5rem;
+    overflow-y: auto;
+    flex: 1;
+
+    .error-banner {
+      background-color: rgba($error, 0.1);
+      color: $error;
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba($error, 0.2);
+    }
+  }
+
+  // --- FORM SECTIONS & GRID ---
+  
+  // 1. Top Section (Split Avatar | Personal Fields)
+  .form-section-split {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+
+    @media (min-width: 650px) {
+      flex-direction: row;
+      align-items: flex-start;
+    }
+
+    .avatar-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      min-width: 150px; // Fixed width sidebar for avatar
+
+      .avatar-preview {
+        width: 130px;
+        height: 130px;
+        border-radius: 50%;
+        background-color: var(--app-bg);
+        border: 2px dashed var(--app-border);
+        overflow: hidden;
+        position: relative;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+
+        .placeholder {
+          font-size: 2rem;
+          color: var(--app-text-muted);
+        }
+
+        .overlay {
+          position: absolute;
+          inset: 0;
+          background-color: rgba(0,0,0,0.4);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: white;
+          font-size: 1.5rem;
+          opacity: 0;
+          transition: opacity 0.2s;
+        }
+
+        &:hover {
+          border-color: $brand-purple;
+          .overlay { opacity: 1; }
+        }
+      }
+
+      .helper-text {
+        font-size: 0.8rem;
+        color: var(--app-text-muted);
+      }
+    }
+
+    .personal-fields-grid {
+      display: grid;
+      grid-template-columns: 1fr; // Single column on small screens
+      gap: 1rem;
+      width: 100%;
+
+      @media (min-width: 500px) {
+        grid-template-columns: 1fr 1fr; // Two columns on wider screens
+      }
+    }
+  }
+
+  // 2. Divider
+  .section-divider {
+    margin: 1rem 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--app-border);
+    font-weight: 700;
+    color: $brand-purple;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  // 3. Bottom Section (Guardian Info)
+  .bottom-fields-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    width: 100%;
+
+    @media (min-width: 500px) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  // --- SHARED FORM CONTROLS ---
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+
+    &.full-width {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--app-text-muted);
+      text-transform: uppercase;
+    }
+
+    input, select, textarea {
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid var(--app-border);
+      background-color: var(--app-bg);
+      color: var(--app-text-main);
+      font-size: 0.95rem;
+      width: 100%;
+      
+      &:focus {
+        outline: none;
+        border-color: $brand-purple;
+        box-shadow: 0 0 0 3px rgba($brand-purple, 0.1);
+      }
+    }
+
+    textarea { resize: vertical; }
+  }
+
+
+  // --- CROPPER STYLES ---
+  .cropper-container {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    .cropper-wrapper {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      background: #333;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .slider-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--app-text-muted);
+      padding: 0 1rem;
+
+      .zoom-range {
+        flex: 1;
+        accent-color: $brand-purple;
+      }
+    }
+  }
+
+  // --- FOOTER ---
+  .modal-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--app-border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    background-color: var(--app-bg);
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+
+    button {
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      &.btn-cancel {
+        background: transparent;
+        color: var(--app-text-muted);
+        &:hover { background-color: rgba($brand-blue-ink, 0.05); }
+      }
+
+      &.btn-save {
+        background-color: $brand-purple;
+        color: white;
+        &:hover { background-color: darken($brand-purple, 5%); }
+        &:disabled { opacity: 0.7; cursor: not-allowed; }
+      }
+    }
+  }
+}
+
+// Animations
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scaleUp { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }

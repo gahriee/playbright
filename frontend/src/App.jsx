@@ -1,7 +1,8 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Login from './pages/Login';
-import AdminUsers from './pages/admin/Faculty';
+import AdminFaculty from './pages/admin/Faculty';
 import AdminDashboard from './pages/admin/Dashboard';
+import AdminStudent from './pages/admin/Student';
 import PrivateRoute from './components/PrivateRoute';
 import PublicRoute from './components/PublicRoute'; // 1. Import it
 
@@ -29,7 +30,8 @@ function App() {
         />
         <Route path="/admin" element={<PrivateRoute><AdminLayout /></PrivateRoute>}>
             <Route path="dashboard" element={<AdminDashboard />} />
-            <Route path="users" element={<AdminUsers />} />
+            <Route path="faculty" element={<AdminFaculty />} />
+             <Route path="students" element={<AdminStudent />} />
         </Route>
 
         <Route path="/professor" element={<PrivateRoute><ProfessorLayout /></PrivateRoute>}>

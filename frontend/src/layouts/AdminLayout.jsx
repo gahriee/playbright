@@ -68,7 +68,7 @@ const AdminLayout = () => {
             <FiHome /> Dashboard
           </NavLink>
           
-          <NavLink to="/admin/users" className={({ isActive }) => (isActive ? 'active' : '')}>
+          <NavLink to="/admin/faculty" className={({ isActive }) => (isActive ? 'active' : '')}>
             <FiUsers /> Manage Faculty
           </NavLink>
           
