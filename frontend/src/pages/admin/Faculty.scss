@@ -1,0 +1,286 @@
+@import '../../styles/theme.scss';
+
+.admin-users-page {
+  font-family: 'Inter', 'Noto Sans', sans-serif;
+  color: var(--app-text-main);
+
+  // --- HEADER SECTION ---
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+    h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--app-text-main);
+      margin: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 12px;
+
+      button {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        transition: all 0.2s;
+        font-size: 0.9rem;
+
+        &.btn-export {
+          background-color: var(--app-bg);
+          border: 1px solid var(--app-border);
+          color: var(--app-text-muted);
+
+          &:hover {
+            background-color: rgba($brand-blue-ink, 0.05);
+            color: var(--app-text-main);
+          }
+        }
+
+        &.btn-add {
+          background-color: $brand-purple; // Primary action color
+          color: white;
+          box-shadow: 0 4px 12px rgba($brand-purple, 0.3);
+
+          &:hover {
+            background-color: darken($brand-purple, 5%);
+            transform: translateY(-1px);
+          }
+        }
+      }
+    }
+  }
+
+  // --- CONTENT CARD ---
+  .table-card {
+    background-color: var(--app-surface);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    padding: 1.5rem;
+    border: 1px solid var(--app-border);
+
+    // Search Bar
+    .search-wrapper {
+      margin-bottom: 1.5rem;
+      position: relative;
+      max-width: 400px;
+
+      svg {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--app-text-muted);
+        font-size: 1.2rem;
+      }
+
+      input {
+        width: 100%;
+        padding: 12px 12px 12px 40px;
+        border: 1px solid var(--app-border);
+        border-radius: 8px;
+        background-color: var(--app-bg);
+        color: var(--app-text-main);
+        font-size: 0.95rem;
+        transition: border-color 0.2s;
+
+        &:focus {
+          outline: none;
+          border-color: $brand-purple;
+        }
+      }
+    }
+
+    // Table Styling
+    .table-responsive {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 800px;
+
+      thead th {
+        text-align: left;
+        padding: 1rem;
+        border-bottom: 2px solid var(--app-border);
+        color: var(--app-text-muted);
+        font-weight: 700;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      tbody tr {
+        border-bottom: 1px solid var(--app-border);
+        transition: background-color 0.2s;
+
+        &:hover {
+          background-color: rgba($brand-purple, 0.03);
+        }
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        td {
+          padding: 1rem;
+          vertical-align: middle;
+          font-size: 0.95rem;
+
+          // User Info Cell (Avatar + Name)
+          .user-info-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            .avatar-circle {
+              width: 40px;
+              height: 40px;
+              border-radius: 50%;
+              object-fit: cover;
+              background-color: $brand-yellow;
+              color: $brand-blue-ink;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-weight: bold;
+              font-size: 1rem;
+            }
+
+            .name-text {
+              font-weight: 600;
+              color: var(--app-text-main);
+              display: block;
+            }
+            .email-text {
+              font-size: 0.8rem;
+              color: var(--app-text-muted);
+              display: block;
+            }
+          }
+
+          // Status Badges
+          .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+
+            &.active {
+              background-color: rgba($success, 0.1);
+              color: $success;
+              .dot { background-color: $success; }
+            }
+
+            // --- ADDED THIS ---
+            &.deactivated {
+              background-color: rgba($error, 0.1);
+              color: $error;
+              .dot { background-color: $error; }
+            }
+            // ------------------
+
+            &.suspended {
+              background-color: rgba($error, 0.1);
+              color: $error;
+              .dot { background-color: $error; }
+            }
+
+            &.inactive {
+              background-color: rgba($brand-yellow, 0.15);
+              color: darken($brand-yellow, 20%);
+              .dot { background-color: darken($brand-yellow, 10%); }
+            }
+
+            .dot {
+              width: 8px;
+              height: 8px;
+              border-radius: 50%;
+            }
+          }
+
+          // Action Buttons
+          .actions-cell {
+            display: flex;
+            gap: 8px;
+
+            button {
+              width: 32px;
+              height: 32px;
+              border-radius: 50%;
+              border: none;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              cursor: pointer;
+              transition: all 0.2s;
+
+              &.btn-edit {
+                background-color: rgba($brand-blue-ink, 0.1);
+                color: $brand-blue-ink;
+                &:hover { background-color: $brand-blue-ink; color: white; }
+              }
+
+              &.btn-delete {
+                background-color: rgba($error, 0.1);
+                color: $error;
+                &:hover { background-color: $error; color: white; }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    // Pagination
+    .pagination-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--app-border);
+      color: var(--app-text-muted);
+      font-size: 0.9rem;
+
+      .pagination-controls {
+        display: flex;
+        gap: 5px;
+
+        button {
+          padding: 6px 12px;
+          border: 1px solid var(--app-border);
+          background: var(--app-surface);
+          border-radius: 6px;
+          color: var(--app-text-main);
+          cursor: pointer;
+
+          &.active {
+            background-color: $brand-purple;
+            color: white;
+            border-color: $brand-purple;
+          }
+
+          &:hover:not(.active) {
+            background-color: var(--app-bg);
+          }
+        }
+      }
+    }
+  }
+}

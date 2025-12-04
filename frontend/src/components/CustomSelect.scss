@@ -1,0 +1,121 @@
+@import '../styles/theme.scss';
+
+
+.custom-select-container {
+  position: relative;
+  min-width: 180px; // Gives it some breathing room
+  font-family: 'Inter', sans-serif;
+  user-select: none;
+
+  // --- TRIGGER BUTTON ---
+  .select-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background-color: var(--app-bg);
+    border: 1px solid var(--app-border);
+    border-radius: 10px; // Slightly rounder for modern feel
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    color: var(--app-text-main);
+    font-size: 0.9rem;
+    gap: 12px;
+    min-height: 42px;
+
+    &:hover {
+      border-color: rgba($brand-purple, 0.4);
+      background-color: var(--app-surface);
+      transform: translateY(-1px);
+    }
+
+    &.is-open {
+      border-color: $brand-purple;
+      box-shadow: 0 0 0 3px rgba($brand-purple, 0.1);
+      background-color: var(--app-surface);
+    }
+
+    .selected-text {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      font-weight: 500;
+      
+      .icon-prefix {
+        display: flex;
+        align-items: center;
+        color: var(--app-text-muted);
+        font-size: 1.1rem;
+      }
+    }
+
+    .arrow-icon {
+      color: var(--app-text-muted);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); // Bouncy animation
+      font-size: 1.1rem;
+      
+      &.open { 
+        transform: rotate(180deg); 
+        color: $brand-purple;
+      }
+    }
+  }
+
+  // --- DROPDOWN MENU ---
+  .select-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 100%;
+    background-color: var(--app-surface);
+    border: 1px solid var(--app-border);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08); // Soft shadow
+    z-index: 50;
+    overflow: hidden;
+    transform-origin: top center;
+    animation: scaleIn 0.2s ease-out forwards;
+
+    .select-option {
+      padding: 12px 14px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--app-text-main);
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid transparent;
+
+      &:hover {
+        background-color: rgba($brand-purple, 0.04);
+        color: $brand-purple;
+        padding-left: 18px; // Little nudge effect
+      }
+
+      &.selected {
+        background-color: rgba($brand-purple, 0.08);
+        color: $brand-purple;
+        font-weight: 600;
+        
+        // Add a checkmark indicator via pseudo-element
+        &::after {
+          content: '✓';
+          margin-left: auto;
+          font-weight: bold;
+          font-size: 0.8rem;
+        }
+      }
+      
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scaleY(0.9) translateY(-10px); }
+  to { opacity: 1; transform: scaleY(1) translateY(0); }
+}

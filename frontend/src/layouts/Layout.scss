@@ -1,0 +1,306 @@
+@import '../styles/theme.scss';
+
+:root {
+  --sidebar-bg: #{$brand-paper}; 
+  --sidebar-text: #{$brand-blue-ink};
+  --sidebar-border: rgba(#{$brand-blue-ink}, 0.1);
+  --sidebar-hover: rgba(#{$brand-blue-ink}, 0.05);
+  --sidebar-active-bg: #{rgba($brand-blue-ink, 0.08)};
+  --sidebar-active-text: #{darken($brand-purple, 15%)};
+}
+
+[data-theme="dark"] {
+  --sidebar-bg: #{$brand-blue-ink}; 
+  --sidebar-text: #{$brand-paper};
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-hover: rgba(255, 255, 255, 0.05);
+  --sidebar-active-bg: rgba(255, 255, 255, 0.12);
+  --sidebar-active-text: #{$brand-purple};
+}
+
+.layout-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background-color: var(--app-bg);
+  color: var(--app-text-main);
+  font-family: 'Inter', 'Noto Sans', sans-serif; 
+  
+  // GLOBAL TRANSITION for smooth theme switching
+  transition: background-color 0.3s ease, color 0.3s ease;
+
+  // ------------------------------
+  // SIDEBAR
+  // ------------------------------
+  .sidebar {
+    width: 280px;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 1rem;
+    
+    // Dynamic Background & Text
+    background: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    border-right: 1px solid var(--sidebar-border);
+    
+    // Smooth transition for the sidebar specifically
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    
+    box-shadow: 4px 0 24px rgba(0,0,0,0.05);
+    z-index: 10;
+
+    // --- 1. UNIFIED IDENTITY CARD ---
+    .sidebar-identity-card {
+      background-color: var(--sidebar-hover);
+      border: 1px solid var(--sidebar-border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(10px);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+
+      .brand-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--sidebar-border);
+
+        .brand-logo {
+          width: 32px;
+          height: 32px;
+          background: $brand-yellow;
+          border-radius: 8px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: $brand-blue-ink;
+          font-weight: 800;
+          font-size: 1.1rem;
+          box-shadow: 0 2px 8px rgba($brand-yellow, 0.3);
+        }
+
+        h3 {
+          margin: 0;
+          font-size: 1.1rem;
+          font-weight: 700;
+          color: var(--sidebar-text); // Adapts to theme
+          letter-spacing: -0.02em;
+        }
+      }
+
+      .user-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        .avatar {
+          width: 36px;
+          height: 36px;
+          border-radius: 10px;
+          background-color: var(--app-bg);
+          color: $brand-yellow;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-weight: 600;
+          font-size: 0.9rem;
+          border: 2px solid rgba($brand-yellow, 0.2);
+        }
+
+        .user-info {
+          flex: 1;
+          overflow: hidden;
+          
+          span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--sidebar-text);
+            font-weight: 600;
+          }
+          small {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--app-text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+        }
+      }
+    }
+
+    // --- 2. NAVIGATION ---
+    nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      flex: 1; 
+      overflow-y: auto;
+
+      a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        color: var(--app-text-muted);
+        text-decoration: none;
+        border-radius: 12px; 
+        font-size: 0.95rem;
+        font-weight: 500;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 1px solid transparent;
+
+        svg { font-size: 1.3rem; opacity: 0.7; }
+
+        &:hover {
+          background-color: var(--sidebar-hover);
+          color: var(--sidebar-text);
+          svg { opacity: 1; }
+        }
+
+        &.active {
+          background-color: var(--sidebar-active-bg); 
+          color: var(--sidebar-active-text);
+          font-weight: 700; // Increased weight for better readability
+          box-shadow: 0 4px 12px rgba(0,0,0,0.05); // More subtle shadow
+          
+          svg { 
+            opacity: 1; 
+            color: currentColor; 
+          }
+        }
+      }
+      
+      .nav-label {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        color: var(--app-text-muted);
+        margin: 1.5rem 0 0.5rem 1rem;
+        font-weight: 700;
+        opacity: 0.7;
+      }
+    }
+
+    // --- 3. BOTTOM ACTIONS ---
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      
+      .theme-toggle-wrapper {
+        background-color: var(--sidebar-hover);
+        border-radius: 12px;
+        padding: 4px;
+        display: flex;
+        justify-content: space-between;
+        border: 1px solid var(--sidebar-border);
+
+        button.theme-btn {
+          flex: 1;
+          background: none;
+          border: none;
+          padding: 8px;
+          border-radius: 8px;
+          cursor: pointer;
+          color: var(--app-text-muted);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: all 0.2s ease;
+
+          &:hover {
+             color: var(--sidebar-text);
+          }
+
+          &.active {
+            background-color: var(--app-bg);
+            color: var(--sidebar-text);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+          }
+        }
+      }
+
+      button.logout-btn-full {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px;
+        background-color: rgba($error, 0.1);
+        color: $error;
+        border: 1px solid rgba($error, 0.2);
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.2s;
+
+        &:hover {
+          background-color: $error;
+          color: white;
+        }
+      }
+    }
+  }
+
+  // --- MAIN CONTENT ---
+  .main-content {
+    flex: 1;
+    background-color: var(--app-bg);
+    padding: 2.5rem;
+    overflow-y: auto;
+    
+    // Transition for main content background
+    transition: background-color 0.3s ease; 
+    
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2.5rem;
+
+      h1 { font-size: 1.75rem; color: var(--app-text-main); }
+      .date { color: var(--app-text-muted); font-size: 0.9rem; }
+    }
+  }
+}
+
+// --- PROFESSOR THEME VARIANT ---
+.layout-container.professor-theme {
+  
+  [data-theme="light"] & .sidebar {
+     background: linear-gradient(180deg, lighten($brand-purple, 45%) 0%, lighten($brand-purple, 40%) 100%);
+     border-right: 1px solid rgba($brand-purple, 0.1);
+     
+     --sidebar-text: #{$brand-purple};
+     
+     // Consistent: Dimmer Purple background
+     --sidebar-active-bg: #{rgba($brand-purple, 0.15)};
+     // CHANGED: Use Dark Gold instead of purple for consistency with request
+     --sidebar-active-text: #{darken($brand-yellow, 15%)};
+     
+     .sidebar-identity-card {
+        background: rgba(255,255,255,0.5);
+        border-color: rgba($brand-purple, 0.1);
+     }
+  }
+
+  [data-theme="dark"] & .sidebar {
+    background: linear-gradient(180deg, $brand-purple 0%, darken($brand-purple, 15%) 100%);
+    
+    --sidebar-text: white;
+    
+    // Consistent: Lighter (Glassy) background, Yellow text
+    --sidebar-active-bg: rgba(255, 255, 255, 0.15);
+    --sidebar-active-text: #{$brand-yellow};
+    
+    .sidebar-identity-card {
+        background: rgba(0,0,0,0.2);
+    }
+  }
+}
